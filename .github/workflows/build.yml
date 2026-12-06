@@ -1,0 +1,26 @@
+name: Build mod jar
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack project
+        run: unzip -q torcherino-area-view.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.8
+      - name: Build
+        run: gradle build --no-daemon
+        working-directory: torcherino-area-view
+      - uses: actions/upload-artifact@v4
+        with:
+          name: torcherino_area_view-jar
+          path: torcherino-area-view/build/libs/torcherino_area_view-1.0.0.jar
